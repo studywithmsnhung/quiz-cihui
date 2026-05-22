@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>现代汉语词汇 · 400 Câu Luyện Tập</title>
+<style>
+:root {
+  --primary:#6C63FF;--primary-light:#EEF0FF;--primary-mid:#C5C2FF;
+  --teal:#38B2AC;--peach:#F6AD55;--rose:#FC8181;--green:#68D391;--blue:#63B3ED;
+  --bg:#F7F8FC;--card:#FFFFFF;--mint:#F0FFF8;--sky:#EBF8FF;--lavender:#F0F0FF;--bg-rose:#FFF5F5;
+  --text:#2D3748;--mid:#4A5568;--light:#718096;--tiny:#A0AEC0;
+  --border:#E2E8F0;--border-mid:#CBD5E0;
+  --r-sm:8px;--r-md:14px;--r-lg:20px;--r-xl:28px;
+  --sh-sm:0 1px 4px rgba(0,0,0,.06);--sh-md:0 4px 16px rgba(0,0,0,.08);
+}
+[data-theme="dark"]{
+  --primary:#8B85FF;--primary-light:#1E1B4B;--primary-mid:#3730A3;
+  --bg:#0F1117;--card:#1A1D27;--mint:#0D2B1F;--sky:#0D1F2D;--lavender:#1E1B4B;--bg-rose:#2D0F0F;
+  --text:#F0F4FF;--mid:#A0AEC0;--light:#718096;--tiny:#4A5568;--border:#2D3748;--border-mid:#4A5568;
+}
+[data-theme="dark"] .site-header{background:rgba(15,17,23,.97);}
+[data-theme="dark"] .q-card{background:#1A1D27;}
+[data-theme="dark"] .opt{background:#0F1117;color:var(--text);}
+[data-theme="dark"] .fill-input{background:#0F1117;color:var(--text);}
+[data-theme="dark"] .m-item{background:#0F1117;color:var(--text);}
+[data-theme="dark"] .quiz-section{background:linear-gradient(135deg,#1E1B4B,#0D2B1F);}
+[data-theme="dark"] .hero{background:linear-gradient(135deg,#1E1B4B,#0D2B1F);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI','PingFang SC','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);box-shadow:var(--sh-sm);}
+.header-inner{max-width:980px;margin:0 auto;padding:0 20px;height:58px;display:flex;align-items:center;gap:12px;}
+.logo{font-size:1.25rem;font-weight:800;background:linear-gradient(135deg,var(--primary),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;}
+.logo-sub{font-size:.73rem;color:var(--light);border-left:2px solid var(--border-mid);padding-left:12px;line-height:1.4;}
+.dark-btn{margin-left:auto;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);background:var(--card);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.hero{background:linear-gradient(135deg,var(--primary-light),var(--mint));border-bottom:1px solid var(--primary-mid);padding:24px 20px;text-align:center;}
+.hero h1{font-size:1.5rem;font-weight:800;color:var(--text);margin-bottom:6px;}
+.hero h1 span{color:var(--primary);}
+.hero p{font-size:.88rem;color:var(--mid);margin-bottom:14px;}
+.hero-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+.stat-pill{background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:5px 14px;font-size:.78rem;font-weight:700;color:var(--mid);}
+.stat-pill span{color:var(--primary);}
+.tab-nav{position:sticky;top:58px;z-index:90;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+.tab-nav::-webkit-scrollbar{display:none;}
+.tab-list{max-width:980px;margin:0 auto;padding:0 12px;display:flex;gap:2px;height:48px;align-items:flex-end;}
+.tab-btn{flex-shrink:0;padding:7px 13px 9px;border:none;background:none;cursor:pointer;font-size:.8rem;font-weight:600;color:var(--light);border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;border-radius:var(--r-sm) var(--r-sm) 0 0;}
+.tab-btn:hover{color:var(--primary);background:var(--primary-light);}
+.tab-btn.active{color:var(--primary);border-bottom-color:var(--primary);background:var(--primary-light);}
+.tab-num{display:inline-block;background:var(--primary-mid);color:var(--primary);font-size:.63rem;font-weight:800;padding:1px 5px;border-radius:10px;margin-right:4px;}
+.tab-btn.active .tab-num{background:var(--primary);color:#fff;}
+.main{max-width:980px;margin:0 auto;padding:24px 20px 80px;}
+.panel{display:none;animation:panelIn .25s ease;}
+.panel.active{display:block;}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.quiz-section{background:linear-gradient(135deg,#F0F4FF,#F0FFF8);border-radius:var(--r-xl);padding:22px 26px;margin-bottom:20px;border:1.5px solid var(--primary-mid);}
+.qz-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.qz-badge{background:var(--primary);color:#fff;font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:20px;flex-shrink:0;}
+.qz-title{font-size:.95rem;font-weight:800;color:var(--text);}
+.qz-score{margin-left:auto;background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:3px 12px;font-size:.8rem;font-weight:700;color:var(--primary);min-width:70px;text-align:center;}
+.qz-progress{height:5px;background:var(--border);border-radius:3px;margin-bottom:14px;overflow:hidden;}
+.qz-prog-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--teal));border-radius:3px;transition:width .4s ease;}
+.q-card{background:var(--card);border-radius:var(--r-lg);padding:16px 20px;margin-bottom:12px;border:1.5px solid var(--border);box-shadow:var(--sh-sm);}
+.q-num{font-size:.68rem;font-weight:700;color:var(--light);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em;}
+.q-text{font-size:.91rem;font-weight:600;color:var(--text);margin-bottom:11px;line-height:1.6;}
+.zh-w{font-size:1.1rem;font-weight:800;color:var(--primary);background:var(--primary-light);padding:1px 7px;border-radius:6px;margin:0 3px;}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:7px;}
+.opt{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r-md);padding:9px 13px;font-size:.84rem;font-weight:600;color:var(--text);cursor:pointer;transition:all .2s;text-align:left;display:flex;align-items:center;gap:7px;}
+.opt:hover:not(:disabled){border-color:var(--primary);background:var(--primary-light);color:var(--primary);}
+.opt-k{width:19px;height:19px;background:var(--border);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;flex-shrink:0;transition:all .2s;}
+.opt:hover:not(:disabled) .opt-k{background:var(--primary);color:#fff;}
+.opt.correct{background:var(--mint)!important;border-color:#68D391!important;color:#276749!important;}
+.opt.correct .opt-k{background:#68D391;color:#fff;}
+.opt.wrong{background:var(--bg-rose)!important;border-color:#FC8181!important;color:#C53030!important;}
+.opt.wrong .opt-k{background:#FC8181;color:#fff;}
+.opt.reveal{background:var(--mint)!important;border-color:#68D391!important;color:#276749!important;opacity:.7;}
+.opt:disabled{cursor:default;}
+.fb{margin-top:9px;padding:9px 13px;border-radius:var(--r-md);font-size:.82rem;display:none;animation:fbIn .3s ease;}
+.fb.show{display:flex;gap:7px;align-items:flex-start;}
+.fb.ok{background:var(--mint);border:1px solid #9AE6B4;color:#276749;}
+.fb.err{background:var(--bg-rose);border:1px solid #FEB2B2;color:#C53030;}
+@keyframes fbIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.fill-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:5px;}
+.fill-input{border:2px solid var(--border);border-radius:var(--r-md);padding:8px 11px;font-size:.93rem;font-weight:700;color:var(--text);width:100%;max-width:230px;outline:none;transition:border-color .2s;font-family:inherit;background:var(--card);}
+.fill-input:focus{border-color:var(--primary);}
+.fill-input.correct{border-color:#68D391;background:var(--mint);}
+.fill-input.wrong{border-color:#FC8181;background:var(--bg-rose);}
+.chk-btn{background:var(--primary);color:#fff;border:none;border-radius:var(--r-md);padding:8px 16px;font-size:.84rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.chk-btn:hover{background:#5a52e0;}
+.chk-btn:disabled{background:var(--border-mid);cursor:default;}
+.hint{font-size:.73rem;color:var(--light);margin-bottom:3px;}
+.match-intro{font-size:.82rem;color:var(--mid);margin-bottom:10px;}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.match-col{display:flex;flex-direction:column;gap:6px;}
+.m-item{background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r-md);padding:8px 11px;font-size:.86rem;font-weight:700;cursor:pointer;transition:all .2s;text-align:center;}
+.m-item:hover{border-color:var(--primary);background:var(--primary-light);}
+.m-item.sel{border-color:var(--primary);background:var(--primary-light);color:var(--primary);}
+.m-item.ok{border-color:#68D391;background:var(--mint);color:#276749;cursor:default;}
+.m-item.err{border-color:#FC8181;background:var(--bg-rose);color:#C53030;}
+.round-label{font-size:.7rem;font-weight:700;color:var(--light);margin-bottom:7px;text-transform:uppercase;letter-spacing:.06em;}
+.reset-btn{background:none;border:1.5px solid var(--border);border-radius:20px;padding:5px 13px;font-size:.74rem;font-weight:700;color:var(--light);cursor:pointer;transition:all .2s;margin-top:12px;}
+.reset-btn:hover{border-color:var(--primary);color:var(--primary);}
+#back-top{position:fixed;bottom:22px;right:18px;z-index:200;width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;border:none;cursor:pointer;font-size:.95rem;box-shadow:var(--sh-md);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;pointer-events:none;}
+#back-top.vis{opacity:1;transform:translateY(0);pointer-events:auto;}
+#rprog{position:fixed;top:0;left:0;z-index:999;height:3px;width:0%;background:linear-gradient(90deg,var(--primary),var(--teal));transition:width .1s;}
+.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:16px;}
+.ov-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:18px;text-align:center;box-shadow:var(--sh-sm);transition:all .2s;cursor:pointer;}
+.ov-card:hover{box-shadow:var(--sh-md);transform:translateY(-2px);border-color:var(--primary);}
+.ov-icon{font-size:1.8rem;margin-bottom:7px;}
+.ov-title{font-size:.92rem;font-weight:800;color:var(--text);margin-bottom:4px;}
+.ov-desc{font-size:.74rem;color:var(--light);margin-bottom:7px;}
+.ov-count{background:var(--primary-light);color:var(--primary);font-size:.7rem;font-weight:800;padding:2px 10px;border-radius:20px;display:inline-block;}
+@media(max-width:640px){.opts{grid-template-columns:1fr;}.match-grid{grid-template-columns:1fr;}.quiz-section{padding:14px 12px;}.hero h1{font-size:1.2rem;}}
+</style>
+</head>
+<body>
+<div id="rprog"></div>
+<div id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+<header class="site-header">
+<div class="header-inner">
+<div class="logo">现代汉语 · 词汇</div>
+<div class="logo-sub">400 Câu Luyện Tập<br/>4 Quiz × 100 Câu</div>
+<button class="dark-btn" id="dbtn" onclick="toggleDark()">🌙</button>
+</div>
+</header>
+<div class="hero">
+<h1>互动练习 · <span>400 Câu Hỏi</span></h1>
+<p>Luyện tập từ vựng tiếng Trung phổ biến — 4 quiz × 100 câu</p>
+<div class="hero-stats">
+<div class="stat-pill">📝 Quiz 1 · <span>100 câu MCQ</span> · 词的结构</div>
+<div class="stat-pill">✍️ Quiz 2 · <span>100 câu</span> · Điền từ</div>
+<div class="stat-pill">🔗 Quiz 3 · <span>100 cặp</span> · Ghép đôi</div>
+<div class="stat-pill">🎯 Quiz 4 · <span>100 câu MCQ</span> · 熟语&amp;词义</div>
+</div>
+</div>
+<nav class="tab-nav">
+<div class="tab-list">
+<button class="tab-btn active" data-tab="t0" onclick="goTab('t0')"><span class="tab-num">📋</span>Tổng quan</button>
+<button class="tab-btn" data-tab="t1" onclick="goTabQ('t1',1)"><span class="tab-num">1</span>词的结构</button>
+<button class="tab-btn" data-tab="t2" onclick="goTabQ('t2',2)"><span class="tab-num">2</span>词义填空</button>
+<button class="tab-btn" data-tab="t3" onclick="goTabQ('t3',3)"><span class="tab-num">3</span>词汇配对</button>
+<button class="tab-btn" data-tab="t4" onclick="goTabQ('t4',4)"><span class="tab-num">4</span>熟语&amp;词义</button>
+</div>
+</nav>
+<main class="main">
+<div class="panel active" id="t0">
+<div style="background:linear-gradient(135deg,var(--primary-light),var(--mint));border-radius:var(--r-xl);padding:22px 26px;margin-bottom:22px;border:1px solid var(--primary-mid);">
+<div style="font-size:.7rem;font-weight:700;background:var(--primary);color:#fff;padding:3px 12px;border-radius:20px;display:inline-block;margin-bottom:9px;">HƯỚNG DẪN</div>
+<h2 style="font-size:1.2rem;font-weight:800;margin-bottom:7px;">Bộ đề 400 câu luyện tập từ vựng tiếng Trung</h2>
+<p style="font-size:.86rem;color:var(--mid);">Chọn tab Quiz 1–4 để bắt đầu. Mỗi quiz có 100 câu hỏi với từ vựng phổ biến nhất trong tiếng Trung hiện đại. Có thể làm lại bất kỳ lúc nào.</p>
+</div>
+<div class="ov-grid">
+<div class="ov-card" onclick="goTabQ('t1',1)"><div class="ov-icon">🔤</div><div class="ov-title">Quiz 1 — 词的结构</div><div class="ov-desc">Nhận diện kiểu cấu tạo từ ghép: 联合/偏正/补充/动宾/主谓/重叠</div><div class="ov-count">100 câu MCQ</div></div>
+<div class="ov-card" onclick="goTabQ('t2',2)"><div class="ov-icon">✍️</div><div class="ov-title">Quiz 2 — 词义填空</div><div class="ov-desc">Điền phản nghĩa, đồng nghĩa, hoàn thành câu với từ đúng</div><div class="ov-count">100 câu điền từ</div></div>
+<div class="ov-card" onclick="goTabQ('t3',3)"><div class="ov-icon">🔗</div><div class="ov-title">Quiz 3 — 词汇配对</div><div class="ov-desc">Ghép từ tiếng Trung với nghĩa tiếng Việt tương ứng</div><div class="ov-count">100 cặp ghép đôi</div></div>
+<div class="ov-card" onclick="goTabQ('t4',4)"><div class="ov-icon">🎯</div><div class="ov-title">Quiz 4 — 熟语&amp;词义</div><div class="ov-desc">Chọn nghĩa đúng của thành ngữ, tục ngữ và từ đa nghĩa</div><div class="ov-count">100 câu MCQ</div></div>
+</div>
+</div>
+<div class="panel" id="t1"><div class="quiz-section"><div class="qz-header"><span class="qz-badge">Quiz 1</span><span class="qz-title">词的结构 — Nhận diện kiểu cấu tạo từ (100 câu)</span><div class="qz-score" id="s1">0/100</div></div><div class="qz-progress"><div class="qz-prog-fill" id="p1" style="width:0%"></div></div><div id="c1"></div><button class="reset-btn" onclick="resetQ(1)">🔄 Làm lại</button></div></div>
+<div class="panel" id="t2"><div class="quiz-section" style="background:linear-gradient(135deg,#F0FFF8,#EBF8FF);"><div class="qz-header"><span class="qz-badge" style="background:var(--teal)">Quiz 2</span><span class="qz-title">词义填空 — Điền từ đúng (100 câu)</span><div class="qz-score" id="s2">0/100</div></div><div class="qz-progress"><div class="qz-prog-fill" id="p2" style="width:0%;background:linear-gradient(90deg,var(--teal),var(--green))"></div></div><div id="c2"></div><button class="reset-btn" onclick="resetQ(2)">🔄 Làm lại</button></div></div>
+<div class="panel" id="t3"><div class="quiz-section" style="background:linear-gradient(135deg,#EBF8FF,#FFFAF0);"><div class="qz-header"><span class="qz-badge" style="background:#3182CE">Quiz 3</span><span class="qz-title">词汇配对 — Ghép từ với nghĩa (100 cặp)</span><div class="qz-score" id="s3">0/100</div></div><div class="qz-progress"><div class="qz-prog-fill" id="p3" style="width:0%;background:linear-gradient(90deg,#3182CE,var(--teal))"></div></div><div id="c3"></div><button class="reset-btn" onclick="resetQ(3)">🔄 Làm lại</button></div></div>
+<div class="panel" id="t4"><div class="quiz-section" style="background:linear-gradient(135deg,#FFFAF0,#FFF5F5);"><div class="qz-header"><span class="qz-badge" style="background:var(--peach)">Quiz 4</span><span class="qz-title">熟语&amp;词义 — Chọn nghĩa đúng (100 câu)</span><div class="qz-score" id="s4">0/100</div></div><div class="qz-progress"><div class="qz-prog-fill" id="p4" style="width:0%;background:linear-gradient(90deg,var(--peach),var(--rose))"></div></div><div id="c4"></div><button class="reset-btn" onclick="resetQ(4)">🔄 Làm lại</button></div></div>
+</main>
+<script>
+// ═══════════════════════════════════════════════════════════
+//  QUIZ 1 DATA — 词的结构 100 câu MCQ
+// ═══════════════════════════════════════════════════════════
+const D1=[
+{q:'<span class="zh-w">朋友</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'朋≈友，同义并列，联合式。'},
+{q:'<span class="zh-w">黑板</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'黑(修饰)+板(中心)，偏正式。'},
+{q:'<span class="zh-w">扩大</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'扩(动)+大(结果补语)，补充式。'},
+{q:'<span class="zh-w">司机</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'司(驾驶)+机(车)，动宾式。'},
+{q:'<span class="zh-w">心疼</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'心(主)+疼(谓)，主谓式。'},
+{q:'<span class="zh-w">爸爸</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'爸+爸，重叠式。'},
+{q:'<span class="zh-w">道路</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'道≈路，同义并列，联合式。'},
+{q:'<span class="zh-w">飞机</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'飞(修饰)+机(中心)，偏正式。'},
+{q:'<span class="zh-w">改变</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'改(动)+变(结果)，补充式。'},
+{q:'<span class="zh-w">出版</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'出(动)+版(宾)，动宾式。'},
+{q:'<span class="zh-w">地震</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'地(主)+震(谓)，主谓式。'},
+{q:'<span class="zh-w">天天</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'天+天，重叠式，表每天。'},
+{q:'<span class="zh-w">买卖</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'买↔卖，反义并列，联合式。'},
+{q:'<span class="zh-w">电话</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'电(修饰)+话(中心)，偏正式。'},
+{q:'<span class="zh-w">提高</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'提(动)+高(结果)，补充式。'},
+{q:'<span class="zh-w">签名</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'签(动)+名(宾)，动宾式。'},
+{q:'<span class="zh-w">眼红</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'眼(主)+红(谓)，主谓式，比喻嫉妒。'},
+{q:'<span class="zh-w">看看</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'看+看，重叠式，表尝试。'},
+{q:'<span class="zh-w">父母</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'父+母，相关并列，联合式。'},
+{q:'<span class="zh-w">白菜</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'白(修饰)+菜(中心)，偏正式。'},
+{q:'<span class="zh-w">降低</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'降(动)+低(结果)，补充式。'},
+{q:'<span class="zh-w">动员</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'动(动)+员(宾)，动宾式。'},
+{q:'<span class="zh-w">年轻</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'年(主)+轻(谓)，主谓式。'},
+{q:'<span class="zh-w">妈妈</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'妈+妈，重叠式，亲切称呼。'},
+{q:'<span class="zh-w">是非</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'是↔非，反义并列，联合式。'},
+{q:'<span class="zh-w">语言</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'语≈言，同义并列，联合式。'},
+{q:'<span class="zh-w">汽车</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'汽(修饰)+车(中心)，偏正式。'},
+{q:'<span class="zh-w">推翻</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'推(动)+翻(结果)，补充式。'},
+{q:'<span class="zh-w">革命</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'革(动)+命(宾)，动宾式。'},
+{q:'<span class="zh-w">霜降</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'霜(主)+降(谓)，主谓式，节气名。'},
+{q:'<span class="zh-w">哥哥</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'哥+哥，重叠式，亲切称呼。'},
+{q:'<span class="zh-w">兄弟</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'兄+弟，相关并列，联合式。'},
+{q:'<span class="zh-w">火车</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'火(修饰)+车(中心)，偏正式。'},
+{q:'<span class="zh-w">说明</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'说(动)+明(结果)，补充式。'},
+{q:'<span class="zh-w">管家</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'管(动)+家(宾)，动宾式。'},
+{q:'<span class="zh-w">头疼</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'头(主)+疼(谓)，主谓式。'},
+{q:'<span class="zh-w">慢慢</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'慢+慢，重叠式，加强程度。'},
+{q:'<span class="zh-w">开关</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'开↔关，反义并列，联合式。'},
+{q:'<span class="zh-w">互助</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'互(修饰)+助(中心)，偏正式。'},
+{q:'<span class="zh-w">打倒</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'打(动)+倒(结果)，补充式。'},
+{q:'<span class="zh-w">留学</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'留(动)+学(宾)，动宾式。'},
+{q:'<span class="zh-w">脸红</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'脸(主)+红(谓)，主谓式。'},
+{q:'<span class="zh-w">人人</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'人+人，重叠式，表每人。'},
+{q:'<span class="zh-w">大小</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'大↔小，反义并列，联合式。'},
+{q:'<span class="zh-w">笔直</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'笔(修饰)+直(中心)，偏正式。'},
+{q:'<span class="zh-w">写完</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'写(动)+完(结果)，补充式。'},
+{q:'<span class="zh-w">点名</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'点(动)+名(宾)，动宾式。'},
+{q:'<span class="zh-w">春暖</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'春(主)+暖(谓)，主谓式。'},
+{q:'<span class="zh-w">好好</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'好+好，重叠式，加强语气。'},
+{q:'<span class="zh-w">山水</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'山+水，相关并列，联合式。'},
+{q:'<span class="zh-w">电脑</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'电(修饰)+脑(中心)，偏正式。'},
+{q:'<span class="zh-w">跑完</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'跑(动)+完(结果)，补充式。'},
+{q:'<span class="zh-w">开会</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'开(动)+会(宾)，动宾式。'},
+{q:'<span class="zh-w">花开</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'花(主)+开(谓)，主谓式。'},
+{q:'<span class="zh-w">说说</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'说+说，重叠式，表尝试。'},
+{q:'<span class="zh-w">来往</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'来↔往，反义并列，联合式。'},
+{q:'<span class="zh-w">黑夜</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'黑(修饰)+夜(中心)，偏正式。'},
+{q:'<span class="zh-w">吃完</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'吃(动)+完(结果)，补充式。'},
+{q:'<span class="zh-w">读书</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'读(动)+书(宾)，动宾式。'},
+{q:'<span class="zh-w">雪白</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'雪(主)+白(谓)，主谓式，比喻白如雪。'},
+{q:'<span class="zh-w">想想</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'想+想，重叠式，表尝试。'},
+{q:'<span class="zh-w">前后</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'前↔后，反义并列，联合式。'},
+{q:'<span class="zh-w">冷水</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'冷(修饰)+水(中心)，偏正式。'},
+{q:'<span class="zh-w">做好</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'做(动)+好(结果)，补充式。'},
+{q:'<span class="zh-w">帮忙</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'帮(动)+忙(宾)，动宾式。'},
+{q:'<span class="zh-w">水深</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'水(主)+深(谓)，主谓式。'},
+{q:'<span class="zh-w">走走</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'走+走，重叠式，表随意走走。'},
+{q:'<span class="zh-w">左右</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'左↔右，反义并列，联合式。'},
+{q:'<span class="zh-w">新年</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'新(修饰)+年(中心)，偏正式。'},
+{q:'<span class="zh-w">学会</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'学(动)+会(结果)，补充式。'},
+{q:'<span class="zh-w">唱歌</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'唱(动)+歌(宾)，动宾式。'},
+{q:'<span class="zh-w">风大</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'风(主)+大(谓)，主谓式。'},
+{q:'<span class="zh-w">姐姐</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'姐+姐，重叠式，亲切称呼。'},
+{q:'<span class="zh-w">上下</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'上↔下，反义并列，联合式。'},
+{q:'<span class="zh-w">热水</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'热(修饰)+水(中心)，偏正式。'},
+{q:'<span class="zh-w">听懂</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'听(动)+懂(结果)，补充式。'},
+{q:'<span class="zh-w">跳舞</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'跳(动)+舞(宾)，动宾式。'},
+{q:'<span class="zh-w">月明</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'月(主)+明(谓)，主谓式。'},
+{q:'<span class="zh-w">弟弟</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'弟+弟，重叠式，亲切称呼。'},
+{q:'<span class="zh-w">东西</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'东↔西，反义并列，联合式，泛指物品。'},
+{q:'<span class="zh-w">小心</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'小(修饰)+心(中心)，偏正式。'},
+{q:'<span class="zh-w">看清</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'看(动)+清(结果)，补充式。'},
+{q:'<span class="zh-w">睡觉</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'睡(动)+觉(宾)，动宾式。'},
+{q:'<span class="zh-w">心软</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'心(主)+软(谓)，主谓式，比喻心肠软。'},
+{q:'<span class="zh-w">试试</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'试+试，重叠式，表尝试。'},
+{q:'<span class="zh-w">多少</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'多↔少，反义并列，联合式。'},
+{q:'<span class="zh-w">大学</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'大(修饰)+学(中心)，偏正式。'},
+{q:'<span class="zh-w">写好</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'写(动)+好(结果)，补充式。'},
+{q:'<span class="zh-w">洗澡</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'洗(动)+澡(宾)，动宾式。'},
+{q:'<span class="zh-w">日出</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'日(主)+出(谓)，主谓式。'},
+{q:'<span class="zh-w">问问</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'问+问，重叠式，表尝试。'},
+{q:'<span class="zh-w">高低</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'高↔低，反义并列，联合式。'},
+{q:'<span class="zh-w">中学</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'中(修饰)+学(中心)，偏正式。'},
+{q:'<span class="zh-w">做完</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'做(动)+完(结果)，补充式。'},
+{q:'<span class="zh-w">散步</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:2,e:'散(动)+步(宾)，动宾式。'},
+{q:'<span class="zh-w">雨停</span>',opts:['动宾式','主谓式','联合式','补充式'],a:1,e:'雨(主)+停(谓)，主谓式。'},
+{q:'<span class="zh-w">看看</span>',opts:['联合式','偏正式','重叠式','补充式'],a:2,e:'看+看，重叠式，表尝试。'},
+{q:'<span class="zh-w">长短</span>',opts:['联合式','偏正式','动宾式','主谓式'],a:0,e:'长↔短，反义并列，联合式。'},
+{q:'<span class="zh-w">小学</span>',opts:['联合式','偏正式','补充式','重叠式'],a:1,e:'小(修饰)+学(中心)，偏正式。'},
+{q:'<span class="zh-w">说清</span>',opts:['动宾式','主谓式','补充式','偏正式'],a:2,e:'说(动)+清(结果)，补充式。'},
+];
+
+// ═══════════════════════════════════════════════════════════
+//  QUIZ 2 DATA — 词义填空 100 câu
+// ═══════════════════════════════════════════════════════════
+const D2=[
+{q:'<span class="zh-w">美丽</span> 的反义词：',a:'丑陋',alt:['丑'],hint:'chǒulòu',e:'美丽↔丑陋，相对反义词。'},
+{q:'<span class="zh-w">勤劳</span> 的反义词：',a:'懒惰',alt:['懒'],hint:'lǎnduò',e:'勤劳↔懒惰，相对反义词。'},
+{q:'<span class="zh-w">成功</span> 的反义词：',a:'失败',alt:[],hint:'shībài',e:'成功↔失败，相对反义词。'},
+{q:'<span class="zh-w">聪明</span> 的反义词：',a:'愚蠢',alt:['笨'],hint:'yúchǔn',e:'聪明↔愚蠢，相对反义词。'},
+{q:'<span class="zh-w">希望</span> 的反义词：',a:'绝望',alt:[],hint:'juéwàng',e:'希望↔绝望，相对反义词。'},
+{q:'<span class="zh-w">进步</span> 的反义词：',a:'退步',alt:[],hint:'tuìbù',e:'进步↔退步，相对反义词。'},
+{q:'<span class="zh-w">开始</span> 的反义词：',a:'结束',alt:['完成'],hint:'jiéshù',e:'开始↔结束，相对反义词。'},
+{q:'<span class="zh-w">增加</span> 的反义词：',a:'减少',alt:[],hint:'jiǎnshǎo',e:'增加↔减少，相对反义词。'},
+{q:'<span class="zh-w">快乐</span> 的反义词：',a:'悲伤',alt:['痛苦','难过'],hint:'bēishāng',e:'快乐↔悲伤，相对反义词。'},
+{q:'<span class="zh-w">复杂</span> 的反义词：',a:'简单',alt:['简洁'],hint:'jiǎndān',e:'复杂↔简单，相对反义词。'},
+{q:'<span class="zh-w">危险</span> 的反义词：',a:'安全',alt:[],hint:'ānquán',e:'危险↔安全，相对反义词。'},
+{q:'<span class="zh-w">黑暗</span> 的反义词：',a:'光明',alt:['明亮'],hint:'guāngmíng',e:'黑暗↔光明，相对反义词。'},
+{q:'<span class="zh-w">生</span> 的反义词：',a:'死',alt:[],hint:'sǐ',e:'生↔死，绝对反义词。'},
+{q:'<span class="zh-w">真</span> 的反义词：',a:'假',alt:[],hint:'jiǎ',e:'真↔假，绝对反义词。'},
+{q:'<span class="zh-w">冷</span> 的反义词：',a:'热',alt:[],hint:'rè',e:'冷↔热，相对反义词。'},
+{q:'<span class="zh-w">大</span> 的反义词：',a:'小',alt:[],hint:'xiǎo',e:'大↔小，相对反义词。'},
+{q:'<span class="zh-w">高</span> 的反义词：',a:'低',alt:[],hint:'dī',e:'高↔低，相对反义词。'},
+{q:'<span class="zh-w">快</span> 的反义词：',a:'慢',alt:[],hint:'màn',e:'快↔慢，相对反义词。'},
+{q:'<span class="zh-w">多</span> 的反义词：',a:'少',alt:[],hint:'shǎo',e:'多↔少，相对反义词。'},
+{q:'<span class="zh-w">新</span> 的反义词：',a:'旧',alt:['老'],hint:'jiù',e:'新↔旧，相对反义词。'},
+{q:'<span class="zh-w">胖</span> 的反义词：',a:'瘦',alt:[],hint:'shòu',e:'胖↔瘦，相对反义词。'},
+{q:'<span class="zh-w">强</span> 的反义词：',a:'弱',alt:[],hint:'ruò',e:'强↔弱，相对反义词。'},
+{q:'<span class="zh-w">爱护</span> 的近义词：',a:'爱惜',alt:['珍惜','保护'],hint:'àixī',e:'爱护≈爱惜，都有珍视保护之意。'},
+{q:'<span class="zh-w">高兴</span> 的近义词：',a:'快乐',alt:['开心','愉快'],hint:'kuàilè',e:'高兴≈快乐，都表示心情好。'},
+{q:'<span class="zh-w">害怕</span> 的近义词：',a:'恐惧',alt:['畏惧'],hint:'kǒngjù',e:'害怕≈恐惧，都表示感到恐惧。'},
+{q:'<span class="zh-w">漂亮</span> 的近义词：',a:'美丽',alt:['好看','美观'],hint:'měilì',e:'漂亮≈美丽，都表示外观好看。'},
+{q:'<span class="zh-w">困难</span> 的近义词：',a:'艰难',alt:['艰辛'],hint:'jiānnán',e:'困难≈艰难，都表示不容易。'},
+{q:'<span class="zh-w">重要</span> 的近义词：',a:'关键',alt:['重大'],hint:'guānjiàn',e:'重要≈关键，都表示很有意义。'},
+{q:'<span class="zh-w">聪明</span> 的近义词：',a:'智慧',alt:['聪颖'],hint:'zhìhuì',e:'聪明≈智慧，都表示头脑好。'},
+{q:'<span class="zh-w">努力</span> 的近义词：',a:'勤奋',alt:['用功'],hint:'qínfèn',e:'努力≈勤奋，都表示认真做事。'},
+{q:'<span class="zh-w">富裕</span> 的反义词：',a:'贫穷',alt:['贫困'],hint:'pínqióng',e:'富裕↔贫穷，相对反义词。'},
+{q:'<span class="zh-w">勇敢</span> 的反义词：',a:'懦弱',alt:['胆小'],hint:'nuòruò',e:'勇敢↔懦弱，相对反义词。'},
+{q:'<span class="zh-w">诚实</span> 的反义词：',a:'虚伪',alt:['欺骗'],hint:'xūwěi',e:'诚实↔虚伪，相对反义词。'},
+{q:'<span class="zh-w">谦虚</span> 的反义词：',a:'骄傲',alt:['自大'],hint:'jiāoào',e:'谦虚↔骄傲，相对反义词。'},
+{q:'<span class="zh-w">节约</span> 的反义词：',a:'浪费',alt:[],hint:'làngfèi',e:'节约↔浪费，相对反义词。'},
+{q:'<span class="zh-w">整洁</span> 的反义词：',a:'凌乱',alt:['杂乱'],hint:'língluàn',e:'整洁↔凌乱，相对反义词。'},
+{q:'<span class="zh-w">温暖</span> 的反义词：',a:'寒冷',alt:['冰冷'],hint:'hánlěng',e:'温暖↔寒冷，相对反义词。'},
+{q:'<span class="zh-w">宽阔</span> 的反义词：',a:'狭窄',alt:[],hint:'xiázhǎi',e:'宽阔↔狭窄，相对反义词。'},
+{q:'<span class="zh-w">清楚</span> 的反义词：',a:'模糊',alt:[],hint:'móhu',e:'清楚↔模糊，相对反义词。'},
+{q:'<span class="zh-w">坚强</span> 的反义词：',a:'软弱',alt:['脆弱'],hint:'ruǎnruò',e:'坚强↔软弱，相对反义词。'},
+{q:'<span class="zh-w">积极</span> 的反义词：',a:'消极',alt:[],hint:'xiāojí',e:'积极↔消极，相对反义词。'},
+{q:'<span class="zh-w">主动</span> 的反义词：',a:'被动',alt:[],hint:'bèidòng',e:'主动↔被动，相对反义词。'},
+{q:'<span class="zh-w">公平</span> 的反义词：',a:'不公平',alt:['偏心'],hint:'bù gōngpíng',e:'公平↔不公平，相对反义词。'},
+{q:'<span class="zh-w">自由</span> 的反义词：',a:'束缚',alt:['限制'],hint:'shùfù',e:'自由↔束缚，相对反义词。'},
+{q:'<span class="zh-w">平静</span> 的反义词：',a:'激动',alt:['慌乱'],hint:'jīdòng',e:'平静↔激动，相对反义词。'},
+{q:'<span class="zh-w">善良</span> 的反义词：',a:'邪恶',alt:['凶恶'],hint:'xiéè',e:'善良↔邪恶，相对反义词。'},
+{q:'<span class="zh-w">认真</span> 的近义词：',a:'仔细',alt:['细心'],hint:'zǐxì',e:'认真≈仔细，都表示做事用心。'},
+{q:'<span class="zh-w">喜欢</span> 的近义词：',a:'喜爱',alt:['热爱'],hint:'xǐài',e:'喜欢≈喜爱，都表示对某事有好感。'},
+{q:'<span class="zh-w">担心</span> 的近义词：',a:'忧虑',alt:['焦虑'],hint:'yōulǜ',e:'担心≈忧虑，都表示心里不安。'},
+{q:'<span class="zh-w">帮助</span> 的近义词：',a:'协助',alt:['援助'],hint:'xiézhù',e:'帮助≈协助，都表示给予支持。'},
+{q:'<span class="zh-w">开心</span> 的反义词：',a:'难过',alt:['伤心'],hint:'nánguò',e:'开心↔难过，相对反义词。'},
+{q:'<span class="zh-w">干净</span> 的反义词：',a:'肮脏',alt:['脏'],hint:'āngzāng',e:'干净↔肮脏，相对反义词。'},
+{q:'<span class="zh-w">聪明</span> 的反义词：',a:'愚蠢',alt:['笨'],hint:'yúchǔn',e:'聪明↔愚蠢，相对反义词。'},
+{q:'<span class="zh-w">健康</span> 的反义词：',a:'生病',alt:['虚弱'],hint:'shēngbìng',e:'健康↔生病，相对反义词。'},
+{q:'<span class="zh-w">安静</span> 的反义词：',a:'吵闹',alt:['喧闹'],hint:'chǎonào',e:'安静↔吵闹，相对反义词。'},
+{q:'<span class="zh-w">满意</span> 的反义词：',a:'不满',alt:['失望'],hint:'bùmǎn',e:'满意↔不满，相对反义词。'},
+{q:'<span class="zh-w">方便</span> 的反义词：',a:'麻烦',alt:[],hint:'máfan',e:'方便↔麻烦，相对反义词。'},
+{q:'<span class="zh-w">轻松</span> 的反义词：',a:'沉重',alt:['紧张'],hint:'chénzhòng',e:'轻松↔沉重，相对反义词。'},
+{q:'<span class="zh-w">乐观</span> 的反义词：',a:'悲观',alt:[],hint:'bēiguān',e:'乐观↔悲观，相对反义词。'},
+{q:'<span class="zh-w">热情</span> 的反义词：',a:'冷漠',alt:[],hint:'lěngmò',e:'热情↔冷漠，相对反义词。'},
+{q:'<span class="zh-w">宽容</span> 的反义词：',a:'苛刻',alt:[],hint:'kēkè',e:'宽容↔苛刻，相对反义词。'},
+{q:'<span class="zh-w">勇气</span> 的近义词：',a:'胆量',alt:['胆识'],hint:'dǎnliàng',e:'勇气≈胆量，都表示敢于面对困难。'},
+{q:'<span class="zh-w">聪慧</span> 的近义词：',a:'聪明',alt:['智慧'],hint:'cōngmíng',e:'聪慧≈聪明，都表示头脑灵活。'},
+{q:'<span class="zh-w">悲伤</span> 的近义词：',a:'难过',alt:['伤心'],hint:'nánguò',e:'悲伤≈难过，都表示心情不好。'},
+{q:'<span class="zh-w">美好</span> 的反义词：',a:'糟糕',alt:['恶劣'],hint:'zāogāo',e:'美好↔糟糕，相对反义词。'},
+{q:'<span class="zh-w">正确</span> 的反义词：',a:'错误',alt:['错'],hint:'cuòwù',e:'正确↔错误，相对反义词。'},
+{q:'<span class="zh-w">成熟</span> 的反义词：',a:'幼稚',alt:[],hint:'yòuzhì',e:'成熟↔幼稚，相对反义词。'},
+{q:'<span class="zh-w">坚持</span> 的反义词：',a:'放弃',alt:[],hint:'fàngqì',e:'坚持↔放弃，相对反义词。'},
+{q:'<span class="zh-w">接受</span> 的反义词：',a:'拒绝',alt:[],hint:'jùjué',e:'接受↔拒绝，相对反义词。'},
+{q:'<span class="zh-w">喜欢</span> 的反义词：',a:'讨厌',alt:[],hint:'tǎoyàn',e:'喜欢↔讨厌，相对反义词。'},
+{q:'<span class="zh-w">相信</span> 的反义词：',a:'怀疑',alt:[],hint:'huáiyí',e:'相信↔怀疑，相对反义词。'},
+{q:'<span class="zh-w">记住</span> 的反义词：',a:'忘记',alt:[],hint:'wàngjì',e:'记住↔忘记，相对反义词。'},
+{q:'<span class="zh-w">出发</span> 的反义词：',a:'到达',alt:['抵达'],hint:'dàodá',e:'出发↔到达，相对反义词。'},
+{q:'<span class="zh-w">提问</span> 的近义词：',a:'询问',alt:['发问'],hint:'xúnwèn',e:'提问≈询问，都表示问问题。'},
+{q:'<span class="zh-w">开始</span> 的近义词：',a:'开展',alt:['启动'],hint:'kāizhǎn',e:'开始≈开展，都表示事情的起点。'},
+{q:'<span class="zh-w">完成</span> 的近义词：',a:'实现',alt:['达成'],hint:'shíxiàn',e:'完成≈实现，都表示达到目标。'},
+{q:'<span class="zh-w">思考</span> 的近义词：',a:'思索',alt:['考虑'],hint:'sīsuǒ',e:'思考≈思索，都表示认真想问题。'},
+{q:'<span class="zh-w">表达</span> 的近义词：',a:'表现',alt:['表述'],hint:'biǎoxiàn',e:'表达≈表现，都表示把内心想法说出来。'},
+{q:'<span class="zh-w">理解</span> 的近义词：',a:'明白',alt:['懂得'],hint:'míngbai',e:'理解≈明白，都表示弄清楚了。'},
+{q:'<span class="zh-w">感谢</span> 的近义词：',a:'感激',alt:[],hint:'gǎnjī',e:'感谢≈感激，都表示对别人的好意表示谢意。'},
+{q:'<span class="zh-w">批评</span> 的反义词：',a:'表扬',alt:['称赞'],hint:'biǎoyáng',e:'批评↔表扬，相对反义词。'},
+{q:'<span class="zh-w">失去</span> 的反义词：',a:'得到',alt:['获得'],hint:'dédào',e:'失去↔得到，相对反义词。'},
+{q:'<span class="zh-w">分离</span> 的反义词：',a:'团聚',alt:['相聚'],hint:'tuánjù',e:'分离↔团聚，相对反义词。'},
+{q:'<span class="zh-w">紧张</span> 的反义词：',a:'放松',alt:['轻松'],hint:'fàngsōng',e:'紧张↔放松，相对反义词。'},
+{q:'<span class="zh-w">复杂</span> 的近义词：',a:'繁琐',alt:['繁杂'],hint:'fánsuǒ',e:'复杂≈繁琐，都表示事情不简单。'},
+{q:'<span class="zh-w">快速</span> 的近义词：',a:'迅速',alt:['快捷'],hint:'xùnsù',e:'快速≈迅速，都表示速度很快。'},
+{q:'<span class="zh-w">重要</span> 的反义词：',a:'次要',alt:[],hint:'cìyào',e:'重要↔次要，相对反义词。'},
+{q:'<span class="zh-w">优秀</span> 的反义词：',a:'平庸',alt:[],hint:'píngyōng',e:'优秀↔平庸，相对反义词。'},
+{q:'<span class="zh-w">热爱</span> 的反义词：',a:'厌恶',alt:['憎恨'],hint:'yànwù',e:'热爱↔厌恶，相对反义词。'},
+{q:'<span class="zh-w">前进</span> 的反义词：',a:'后退',alt:[],hint:'hòutuì',e:'前进↔后退，相对反义词。'},
+{q:'<span class="zh-w">上升</span> 的反义词：',a:'下降',alt:[],hint:'xiàjiàng',e:'上升↔下降，相对反义词。'},
+{q:'<span class="zh-w">扩大</span> 的反义词：',a:'缩小',alt:[],hint:'suōxiǎo',e:'扩大↔缩小，相对反义词。'},
+{q:'<span class="zh-w">集中</span> 的反义词：',a:'分散',alt:[],hint:'fēnsàn',e:'集中↔分散，相对反义词。'},
+{q:'<span class="zh-w">统一</span> 的反义词：',a:'分裂',alt:[],hint:'fēnliè',e:'统一↔分裂，相对反义词。'},
+{q:'<span class="zh-w">建立</span> 的反义词：',a:'破坏',alt:['摧毁'],hint:'pòhuài',e:'建立↔破坏，相对反义词。'},
+{q:'<span class="zh-w">保存</span> 的反义词：',a:'销毁',alt:['丢弃'],hint:'xiāohuǐ',e:'保存↔销毁，相对反义词。'},
+{q:'<span class="zh-w">保护</span> 的近义词：',a:'维护',alt:['守护'],hint:'wéihù',e:'保护≈维护，都表示使不受损害。'},
+{q:'<span class="zh-w">发现</span> 的近义词：',a:'发觉',alt:['察觉'],hint:'fājué',e:'发现≈发觉，都表示注意到某事。'},
+];
+
+// ═══════════════════════════════════════════════════════════
+//  QUIZ 3 DATA — 词汇配对 100 cặp
+// ═══════════════════════════════════════════════════════════
+const D3_L=['学习','工作','朋友','家庭','健康','快乐','时间','金钱','知识','努力','成功','失败','希望','梦想','自由','责任','勇气','智慧','幸福','感谢','道路','语言','文化','历史','未来','生活','社会','国家','人民','世界','科学','技术','教育','医学','经济','政治','法律','艺术','音乐','体育','自然','环境','资源','能源','交通','通信','网络','信息','数据','人工智能','爱情','友情','亲情','信任','尊重','理解','包容','合作','竞争','创新','发展','进步','改革','开放','民主','平等','公正','和平','战争','历史','传统','现代','未来','机会','挑战','困难','解决','方法','目标','计划','行动','结果','影响','意义','价值','精神','文明','道德','品质','性格','习惯','能力','经验','智力','情感','思想','观念','态度','行为','创造'];
+const D3_R=['học tập','làm việc','bạn bè','gia đình','sức khỏe','vui vẻ','thời gian','tiền bạc','kiến thức','cố gắng','thành công','thất bại','hy vọng','ước mơ','tự do','trách nhiệm','dũng cảm','trí tuệ','hạnh phúc','cảm ơn','con đường','ngôn ngữ','văn hóa','lịch sử','tương lai','cuộc sống','xã hội','đất nước','nhân dân','thế giới','khoa học','công nghệ','giáo dục','y học','kinh tế','chính trị','pháp luật','nghệ thuật','âm nhạc','thể thao','thiên nhiên','môi trường','tài nguyên','năng lượng','giao thông','truyền thông','mạng internet','thông tin','dữ liệu','trí tuệ nhân tạo','tình yêu','tình bạn','tình thân','tin tưởng','tôn trọng','thấu hiểu','bao dung','hợp tác','cạnh tranh','sáng tạo','phát triển','tiến bộ','cải cách','mở cửa','dân chủ','bình đẳng','công bằng','hòa bình','chiến tranh','lịch sử','truyền thống','hiện đại','tương lai','cơ hội','thách thức','khó khăn','giải quyết','phương pháp','mục tiêu','kế hoạch','hành động','kết quả','ảnh hưởng','ý nghĩa','giá trị','tinh thần','văn minh','đạo đức','phẩm chất','tính cách','thói quen','năng lực','kinh nghiệm','trí lực','cảm xúc','tư tưởng','quan niệm','thái độ','hành vi','sáng tạo'];
+const D3_MAP={};
+D3_L.forEach((w,i)=>{D3_MAP[w]=D3_R[i];});
+
+// ═══════════════════════════════════════════════════════════
+//  QUIZ 4 DATA — 熟语&词义 100 câu MCQ
+// ═══════════════════════════════════════════════════════════
+const D4=[
+{q:'<span class="zh-w">一石二鸟</span> 的意思：',opts:['一块石头打两只鸟','一举两得','石头和鸟','做事有目标'],a:1,e:'一石二鸟=一举两得，一个行动达到两个目的。'},
+{q:'<span class="zh-w">半途而废</span> 的意思：',opts:['走到一半','中途放弃','废物利用','半路困难'],a:1,e:'半途而废=做事没坚持到底，中途放弃。'},
+{q:'<span class="zh-w">走后门</span> 的意思：',opts:['从后门进入','利用关系获不正当好处','走路慢','偷偷离开'],a:1,e:'走后门=利用私人关系获得不正当好处。'},
+{q:'<span class="zh-w">熟能生巧</span> 属于：',opts:['成语','惯用语','歇后语','谚语'],a:3,e:'熟能生巧是谚语，民间经验总结。'},
+{q:'<span class="zh-w">画蛇添足</span> 的意思：',opts:['画蛇要画脚','多此一举反而坏事','蛇有脚','画技高超'],a:1,e:'画蛇添足=多此一举，弄巧成拙。'},
+{q:'<span class="zh-w">守株待兔</span> 的意思：',opts:['守护树木','坐等机会不努力','等待兔子','守护农田'],a:1,e:'守株待兔=不主动努力，坐等机会。'},
+{q:'<span class="zh-w">亡羊补牢</span> 的意思：',opts:['羊跑了修羊圈','出问题及时补救','修建羊圈','保护羊群'],a:1,e:'亡羊补牢=出了问题及时补救，还不算晚。'},
+{q:'<span class="zh-w">对牛弹琴</span> 的意思：',opts:['给牛演奏','对不懂的人讲道理白费口舌','音乐好听','牛喜欢音乐'],a:1,e:'对牛弹琴=对不懂道理的人讲道理，白费口舌。'},
+{q:'<span class="zh-w">开绿灯</span> 的意思：',opts:['打开绿灯','给予方便允许通过','交通信号','绿色环保'],a:1,e:'开绿灯=给予方便，允许某事通过。'},
+{q:'<span class="zh-w">泼冷水</span> 的意思：',opts:['泼水降温','打击积极性使人泄气','洗冷水澡','天气冷'],a:1,e:'泼冷水=打击别人积极性，使人泄气。'},
+{q:'<span class="zh-w">一帆风顺</span> 的意思：',opts:['帆船顺风','事情进展顺利无阻碍','风很大','航海技术好'],a:1,e:'一帆风顺=比喻事情进展顺利，没有阻碍。'},
+{q:'<span class="zh-w">马到成功</span> 的意思：',opts:['骑马去成功','事情一开始就成功','马很厉害','成功很快'],a:1,e:'马到成功=比喻事情一开始就取得成功。'},
+{q:'<span class="zh-w">三人行必有我师</span> 属于：',opts:['成语','惯用语','歇后语','谚语'],a:3,e:'三人行必有我师是谚语，出自《论语》。'},
+{q:'<span class="zh-w">碰钉子</span> 的意思：',opts:['碰到钉子受伤','遭到拒绝或失败','钉子很多','碰运气'],a:1,e:'碰钉子=遭到拒绝或遇到挫折。'},
+{q:'<span class="zh-w">卧薪尝胆</span> 的意思：',opts:['睡柴草尝苦胆','忍辱负重刻苦自励','苦难生活','古代故事'],a:1,e:'卧薪尝胆=忍辱负重，刻苦自励，以图成功。'},
+{q:'<span class="zh-w">打退堂鼓</span> 的意思：',opts:['打鼓退场','中途退缩放弃','打击乐器','退出比赛'],a:1,e:'打退堂鼓=中途退缩，放弃原来的打算。'},
+{q:'<span class="zh-w">良药苦口</span> 的意思：',opts:['好药很苦','忠言逆耳好建议不好听','药难喝','医生建议'],a:1,e:'良药苦口=好的建议往往不好听，但对人有益。'},
+{q:'<span class="zh-w">近朱者赤近墨者黑</span> 的意思：',opts:['颜色变化','环境对人影响很大','朱砂和墨水','染色技术'],a:1,e:'近朱者赤近墨者黑=环境对人影响很大。'},
+{q:'<span class="zh-w">哑巴吃黄连</span> 属于：',opts:['成语','惯用语','歇后语','谚语'],a:2,e:'哑巴吃黄连是歇后语，后半句"有苦说不出"。'},
+{q:'<span class="zh-w">活到老学到老</span> 的意思：',opts:['老人要学习','人应终身学习','学习重要','老年教育'],a:1,e:'活到老学到老=人应该终身学习，不断进步。'},
+{q:'<span class="zh-w">一分耕耘一分收获</span> 的意思：',opts:['农业生产','付出多少得到多少','种地方法','收获季节'],a:1,e:'一分耕耘一分收获=付出多少努力，就得到多少回报。'},
+{q:'<span class="zh-w">外甥打灯笼</span> 属于：',opts:['成语','惯用语','歇后语','谚语'],a:2,e:'外甥打灯笼是歇后语，后半句"照旧(舅)"，谐音。'},
+{q:'<span class="zh-w">一箭双雕</span> 的意思：',opts:['射箭技术好','一个行动达到两个目的','猎人故事','双倍收获'],a:1,e:'一箭双雕=一个行动同时达到两个目的。'},
+{q:'<span class="zh-w">骑虎难下</span> 的意思：',opts:['骑老虎危险','进退两难无法脱身','老虎凶猛','骑马故事'],a:1,e:'骑虎难下=进退两难，无法脱身的困境。'},
+{q:'<span class="zh-w">三人成虎</span> 的意思：',opts:['三人打老虎','谣言重复多次被信以为真','老虎很多','三人合作'],a:1,e:'三人成虎=谣言重复多次，就会被人信以为真。'},
+{q:'<span class="zh-w">老</span> 在"老师"中的意思：',opts:['年纪大','尊称前缀','经验丰富','时间长'],a:1,e:'老师中的"老"是尊称前缀，不表示年龄。'},
+{q:'<span class="zh-w">打</span> 在"打电话"中的意思：',opts:['打击','进行某动作','打架','打开'],a:1,e:'打电话中的"打"表示进行某动作，是多义词。'},
+{q:'<span class="zh-w">走</span> 在古汉语中的意思：',opts:['步行','奔跑','离开','前进'],a:1,e:'古汉语中"走"表示奔跑，现代才变为步行。'},
+{q:'<span class="zh-w">江</span> 在古汉语中指：',opts:['所有河流','专指长江','专指黄河','海洋'],a:1,e:'古汉语中"江"专指长江，后来扩大为所有大河。'},
+{q:'<span class="zh-w">禽</span> 在古汉语中指：',opts:['只指鸟类','所有动物','只指家禽','飞行动物'],a:1,e:'古汉语中"禽"指所有动物，后来缩小为鸟类。'},
+{q:'<span class="zh-w">涕</span> 在古汉语中指：',opts:['鼻涕','眼泪','汗水','口水'],a:1,e:'古汉语中"涕"指眼泪，后来转移为鼻涕。'},
+{q:'<span class="zh-w">汤</span> 在古汉语中指：',opts:['汤菜','热水/沸水','冷水','饮料'],a:1,e:'古汉语中"汤"指热水，后来转移为汤菜。'},
+{q:'<span class="zh-w">脸</span> 在古汉语中指：',opts:['整个面部','只指脸颊/腮部','眼睛','嘴巴'],a:1,e:'古汉语中"脸"只指脸颊，后来扩大为整个面部。'},
+{q:'<span class="zh-w">固执</span> 和 <span class="zh-w">坚持</span> 的区别：',opts:['意思完全相同','固执是贬义，坚持是褒义','坚持是贬义','两者都是贬义'],a:1,e:'固执(cứng đầu)是贬义，坚持(kiên trì)是褒义，虽然都表示不改变。'},
+{q:'<span class="zh-w">请求</span> 和 <span class="zh-w">要求</span> 的区别：',opts:['完全相同','请求更谦虚，要求更强硬','要求更谦虚','两者都强硬'],a:1,e:'请求语气谦虚，要求语气强硬，是近义词但有差别。'},
+{q:'<span class="zh-w">观察</span> 和 <span class="zh-w">观看</span> 的区别：',opts:['完全相同','观察有目的，观看较随意','观看有目的','两者都随意'],a:1,e:'观察是有目的地仔细看，观看是随意地看。'},
+{q:'<span class="zh-w">父亲</span> 和 <span class="zh-w">爸爸</span> 的区别：',opts:['完全相同','父亲是书面语，爸爸是口语','爸爸是书面语','两者都是口语'],a:1,e:'父亲是书面语/正式用语，爸爸是口语/日常用语。'},
+{q:'<span class="zh-w">深</span> 在"深刻"中的意思：',opts:['物理上的深','程度深/透彻','颜色深','时间长'],a:1,e:'"深刻"中的"深"是引申义，表示程度深、透彻。'},
+{q:'<span class="zh-w">头</span> 在"头等"中的意思：',opts:['头部','第一/最高级','头发','开头'],a:1,e:'"头等"中的"头"是引申义，表示第一、最高级。'},
+{q:'<span class="zh-w">包袱</span> 的比喻义是：',opts:['布包','精神负担/心理压力','行李','包裹'],a:1,e:'"包袱"的比喻义是精神负担或心理压力。'},
+{q:'<span class="zh-w">一石二鸟</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:3,e:'一石二鸟是成语，四字固定结构，有典故。'},
+{q:'<span class="zh-w">走后门</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:1,e:'走后门是惯用语，三字口语化，有比喻义。'},
+{q:'<span class="zh-w">熟能生巧</span> 的意思：',opts:['熟悉才能巧妙','熟练了就能产生技巧','技巧很重要','多练习'],a:1,e:'熟能生巧=熟练了就能产生技巧，强调练习的重要性。'},
+{q:'<span class="zh-w">一帆风顺</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:3,e:'一帆风顺是成语，四字固定结构。'},
+{q:'<span class="zh-w">近朱者赤</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:0,e:'近朱者赤近墨者黑是谚语，民间流传的道理。'},
+{q:'<span class="zh-w">半途而废</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:3,e:'半途而废是成语，四字固定结构，有典故。'},
+{q:'<span class="zh-w">打退堂鼓</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:1,e:'打退堂鼓是惯用语，口语化，有比喻义。'},
+{q:'<span class="zh-w">卧薪尝胆</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:3,e:'卧薪尝胆是成语，出自越王勾践的历史故事。'},
+{q:'<span class="zh-w">良药苦口</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:0,e:'良药苦口是谚语，民间流传的生活道理。'},
+{q:'<span class="zh-w">守株待兔</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:3,e:'守株待兔是成语，出自《韩非子》的寓言故事。'},
+{q:'<span class="zh-w">亡羊补牢</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:3,e:'亡羊补牢是成语，出自《战国策》。'},
+{q:'<span class="zh-w">对牛弹琴</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:3,e:'对牛弹琴是成语，比喻对不懂的人讲道理。'},
+{q:'<span class="zh-w">画蛇添足</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:3,e:'画蛇添足是成语，出自《战国策》的寓言。'},
+{q:'<span class="zh-w">三人成虎</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:3,e:'三人成虎是成语，出自《战国策》。'},
+{q:'<span class="zh-w">骑虎难下</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:3,e:'骑虎难下是成语，比喻进退两难的困境。'},
+{q:'<span class="zh-w">一箭双雕</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:3,e:'一箭双雕是成语，比喻一举两得。'},
+{q:'<span class="zh-w">马到成功</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:3,e:'马到成功是成语，比喻事情顺利成功。'},
+{q:'<span class="zh-w">开绿灯</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:1,e:'开绿灯是惯用语，口语化，有比喻义。'},
+{q:'<span class="zh-w">泼冷水</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:1,e:'泼冷水是惯用语，口语化，有比喻义。'},
+{q:'<span class="zh-w">碰钉子</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:1,e:'碰钉子是惯用语，口语化，有比喻义。'},
+{q:'<span class="zh-w">活到老学到老</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:0,e:'活到老学到老是谚语，民间流传的道理。'},
+{q:'<span class="zh-w">一分耕耘一分收获</span> 属于哪类熟语？',opts:['谚语','惯用语','歇后语','成语'],a:0,e:'一分耕耘一分收获是谚语，强调努力与回报的关系。'},
+{q:'<span class="zh-w">三人行必有我师</span> 的意思：',opts:['三人一起走','在任何人身上都能学到东西','老师很多','学习方法'],a:1,e:'三人行必有我师=在任何人身上都能学到东西。'},
+{q:'<span class="zh-w">外甥打灯笼</span> 的意思：',opts:['外甥拿灯笼','照旧/如旧（谐音"照舅"）','灯笼很亮','夜晚照明'],a:1,e:'外甥打灯笼=照旧，利用"旧"和"舅"的谐音。'},
+{q:'<span class="zh-w">哑巴吃黄连</span> 的意思：',opts:['哑巴吃苦药','有苦说不出','黄连很苦','无法表达'],a:1,e:'哑巴吃黄连=有苦说不出，比喻有苦衷无法表达。'},
+{q:'<span class="zh-w">词义扩大</span> 的例子是：',opts:['禽(鸟→所有动物)','江(长江→所有大河)','走(步行→奔跑)','涕(眼泪→鼻涕)'],a:1,e:'江从专指长江扩大为所有大河，是词义扩大的典型例子。'},
+{q:'<span class="zh-w">词义缩小</span> 的例子是：',opts:['江(长江→所有大河)','禽(所有动物→鸟类)','脸(脸颊→整个面部)','深(物理→程度)'],a:1,e:'禽从所有动物缩小为鸟类，是词义缩小的典型例子。'},
+{q:'<span class="zh-w">词义转移</span> 的例子是：',opts:['江(长江→所有大河)','禽(所有动物→鸟类)','走(奔跑→步行)','脸(脸颊→整个面部)'],a:2,e:'走从奔跑转移为步行，是词义转移的典型例子。'},
+{q:'<span class="zh-w">感情色彩</span> 中，<span class="zh-w">英勇</span> 是：',opts:['贬义词','褒义词','中性词','书面语'],a:1,e:'英勇(anh dũng)是褒义词，表示赞扬。'},
+{q:'<span class="zh-w">感情色彩</span> 中，<span class="zh-w">蛮横</span> 是：',opts:['贬义词','褒义词','中性词','书面语'],a:0,e:'蛮横(hung hăng)是贬义词，表示批评。'},
+{q:'<span class="zh-w">语体色彩</span> 中，<span class="zh-w">父亲</span> 属于：',opts:['口语','书面语','方言','古语'],a:1,e:'父亲是书面语，爸爸是口语，两者意思相同但语体不同。'},
+{q:'<span class="zh-w">形象色彩</span> 中，<span class="zh-w">火红</span> 表示：',opts:['火的颜色','红得像火一样','火灾','危险'],a:1,e:'火红是形象色彩词，表示红得像火一样，非常鲜艳。'},
+{q:'<span class="zh-w">多义词</span> 中，<span class="zh-w">老</span> 有几个主要义项？',opts:['1个','2个','3个以上','不确定'],a:2,e:'老有多个义项：年纪大、经验丰富、尊称前缀、长时间等。'},
+{q:'<span class="zh-w">同义词</span> 和 <span class="zh-w">近义词</span> 的区别：',opts:['完全相同','同义词意思完全相同，近义词有细微差别','近义词更准确','没有区别'],a:1,e:'同义词意思完全相同（很少），近义词意思相近但有细微差别（更常见）。'},
+{q:'<span class="zh-w">绝对反义词</span> 的特点：',opts:['有中间状态','非此即彼，没有中间状态','可以同时成立','程度不同'],a:1,e:'绝对反义词非此即彼，如生↔死，没有中间状态。'},
+{q:'<span class="zh-w">相对反义词</span> 的特点：',opts:['非此即彼','有中间状态，程度可变','完全对立','没有联系'],a:1,e:'相对反义词有中间状态，如大↔小，中间还有"中等"。'},
+{q:'<span class="zh-w">本义</span> 是指：',opts:['比喻义','引申义','词的最初基本意义','现代常用义'],a:2,e:'本义是词的最初、最基本的意义，是其他义项的来源。'},
+{q:'<span class="zh-w">引申义</span> 是指：',opts:['比喻义','从本义发展出来的相关意义','外来义','方言义'],a:1,e:'引申义是从本义通过逻辑联想发展出来的相关意义。'},
+{q:'<span class="zh-w">比喻义</span> 是指：',opts:['引申义','通过比喻固定下来的意义','本义','方言义'],a:1,e:'比喻义是通过比喻手法固定下来的意义，如"包袱"表示负担。'},
+{q:'<span class="zh-w">外来词</span> 中，<span class="zh-w">咖啡</span> 属于：',opts:['意译词','音译词','音意兼译','字母词'],a:1,e:'咖啡是音译词，根据coffee的发音翻译。'},
+{q:'<span class="zh-w">外来词</span> 中，<span class="zh-w">电话</span> 属于：',opts:['意译词','音译词','音意兼译','字母词'],a:0,e:'电话是意译词，根据telephone的意思翻译。'},
+{q:'<span class="zh-w">外来词</span> 中，<span class="zh-w">冰淇淋</span> 属于：',opts:['意译词','音译词','音意兼译','字母词'],a:2,e:'冰淇淋是音意兼译词，冰(意)+淇淋(音译cream)。'},
+{q:'<span class="zh-w">外来词</span> 中，<span class="zh-w">WiFi</span> 属于：',opts:['意译词','音译词','音意兼译','字母词'],a:3,e:'WiFi是字母词，直接使用英文字母。'},
+{q:'<span class="zh-w">基本词汇</span> 的特点不包括：',opts:['全民性','稳固性','能产性','地域性'],a:3,e:'基本词汇的特点是全民性、稳固性、能产性，不具有地域性。'},
+{q:'<span class="zh-w">方言词</span> 进入普通话的条件：',opts:['任何方言词都可以','被广泛使用并被词典收录','只要有人用就行','政府规定'],a:1,e:'方言词需要被广泛使用并被权威词典收录，才能成为普通话词汇。'},
+{q:'<span class="zh-w">古语词</span> 常见于：',opts:['日常口语','成语、文言文、正式文体','网络用语','方言'],a:1,e:'古语词常见于成语、文言文和正式文体中。'},
+{q:'<span class="zh-w">新词</span> 的来源不包括：',opts:['科技发展','网络文化','社会变化','古代文献'],a:3,e:'新词来源于科技发展、网络文化、社会变化等，不来自古代文献。'},
+{q:'<span class="zh-w">躺平</span> 是哪类词汇？',opts:['古语词','外来词','新词','方言词'],a:2,e:'躺平是新词，2020年代出现，表示放弃竞争、躺下来的生活态度。'},
+{q:'<span class="zh-w">内卷</span> 的意思：',opts:['向内卷曲','过度竞争不创造新价值','努力工作','社会问题'],a:1,e:'内卷=过度内部竞争，不创造新价值，是2020年代流行新词。'},
+{q:'<span class="zh-w">成语</span> 的主要特点：',opts:['三字结构','四字结构有典故','口语化','可以随意改变'],a:1,e:'成语主要特点是四字结构、有典故、不能随意改变。'},
+{q:'<span class="zh-w">惯用语</span> 的主要特点：',opts:['四字结构','三字口语化有比喻义','有典故','书面语'],a:1,e:'惯用语主要特点是三字结构、口语化、有比喻义。'},
+{q:'<span class="zh-w">歇后语</span> 的结构特点：',opts:['四字结构','两部分：前为形象后为含义','三字结构','有押韵'],a:1,e:'歇后语由两部分组成：前半部分是形象，后半部分是含义。'},
+{q:'<span class="zh-w">谚语</span> 的主要特点：',opts:['四字结构','民间流传有押韵总结经验','有典故','书面语'],a:1,e:'谚语是民间流传的、有押韵的、总结生活经验的句子。'},
+{q:'<span class="zh-w">一石二鸟</span>和<span class="zh-w">一箭双雕</span>的关系：',opts:['意思相反','意思相同都表示一举两得','一成语一谚语','没有关系'],a:1,e:'两者意思相同，都表示一个行动达到两个目的。'},
+{q:'<span class="zh-w">半途而废</span>的反义成语是：',opts:['马到成功','坚持不懈','一帆风顺','守株待兔'],a:1,e:'坚持不懈(kiên trì không ngừng)是半途而废的反义成语。'},
+{q:'<span class="zh-w">守株待兔</span>告诉我们：',opts:['要保护树木','不能坐等要主动努力','要爱护动物','要有耐心'],a:1,e:'守株待兔告诉我们不能坐等机会，要主动努力。'},
+{q:'<span class="zh-w">亡羊补牢</span>告诉我们：',opts:['要保护羊','出了问题要及时补救','不要养羊','要修好围栏'],a:1,e:'亡羊补牢告诉我们出了问题要及时补救，还不算太晚。'},
+{q:'<span class="zh-w">对牛弹琴</span>告诉我们：',opts:['不要给牛弹琴','说话要看对象因材施教','音乐很重要','牛不懂音乐'],a:1,e:'对牛弹琴告诉我们说话要看对象，要因材施教。'},
+{q:'<span class="zh-w">画蛇添足</span>告诉我们：',opts:['画蛇要画脚','做事适可而止不要多此一举','要认真画画','蛇没有脚'],a:1,e:'画蛇添足告诉我们做事要适可而止，不要多此一举。'},
+{q:'<span class="zh-w">三人成虎</span>告诉我们：',opts:['三人可以打老虎','要辨别谣言不要轻信流言','老虎很危险','要团结合作'],a:1,e:'三人成虎告诉我们要辨别谣言，不要轻信流言蜚语。'},
+];
+
+// ═══════════════════════════════════════════════════════════
+//  ENGINE
+// ═══════════════════════════════════════════════════════════
+const ST={1:{ans:[],cor:0},2:{ans:[],cor:0},3:{cor:0,selL:null,selR:null},4:{ans:[],cor:0}};
+const built={1:false,2:false,3:false,4:false};
+
+function initQ(n){if(!built[n]){built[n]=true;if(n===1)buildMCQ(1,D1);else if(n===2)buildFill();else if(n===3)buildMatch();else buildMCQ(4,D4);}}
+
+function buildMCQ(qn,data){
+  ST[qn].ans=new Array(data.length).fill(false);ST[qn].cor=0;
+  const c=document.getElementById('c'+qn);c.innerHTML='';
+  data.forEach(function(item,i){
+    const d=document.createElement('div');d.className='q-card';
+    d.innerHTML='<div class="q-num">Câu '+(i+1)+'/'+data.length+'</div>'
+      +'<div class="q-text">'+item.q+'</div>'
+      +'<div class="opts" id="o'+qn+'-'+i+'">'
+      +item.opts.map(function(o,j){return '<button class="opt" onclick="ansM('+qn+','+i+','+j+')" id="o'+qn+'-'+i+'-'+j+'"><span class="opt-k">'+String.fromCharCode(65+j)+'</span>'+o+'</button>';}).join('')
+      +'</div><div class="fb" id="f'+qn+'-'+i+'"></div>';
+    c.appendChild(d);
+  });updScore(qn);
+}
+
+function ansM(qn,qi,chosen){
+  const data=qn===1?D1:D4;
+  if(ST[qn].ans[qi])return;ST[qn].ans[qi]=true;
+  const item=data[qi];const fb=document.getElementById('f'+qn+'-'+qi);
+  for(let j=0;j<item.opts.length;j++){
+    const b=document.getElementById('o'+qn+'-'+qi+'-'+j);b.disabled=true;
+    if(j===item.a)b.classList.add(chosen===item.a?'correct':'reveal');
+    else if(j===chosen)b.classList.add('wrong');
+  }
+  if(chosen===item.a){ST[qn].cor++;fb.className='fb ok show';fb.innerHTML='<span>✅</span><span><strong>Chính xác!</strong> '+item.e+'</span>';}
+  else{fb.className='fb err show';fb.innerHTML='<span>❌</span><span><strong>Chưa đúng.</strong> Đáp án: <strong>'+item.opts[item.a]+'</strong>. '+item.e+'</span>';}
+  updScore(qn);
+}
+
+function buildFill(){
+  ST[2].ans=new Array(D2.length).fill(false);ST[2].cor=0;
+  const c=document.getElementById('c2');c.innerHTML='';
+  D2.forEach(function(item,i){
+    const d=document.createElement('div');d.className='q-card';
+    d.innerHTML='<div class="q-num">Câu '+(i+1)+'/'+D2.length+'</div>'
+      +'<div class="q-text">'+item.q+'</div>'
+      +'<div class="fill-row"><input class="fill-input" id="fi'+i+'" placeholder="Nhập câu trả lời..." onkeydown="if(event.key===\'Enter\')chkFill('+i+')">'
+      +'<button class="chk-btn" id="fb'+i+'" onclick="chkFill('+i+')">Kiểm tra</button></div>'
+      +'<div class="hint">💡 '+item.hint+'</div>'
+      +'<div class="fb" id="f2-'+i+'"></div>';
+    c.appendChild(d);
+  });updScore(2);
+}
+
+function chkFill(qi){
+  if(ST[2].ans[qi])return;
+  const inp=document.getElementById('fi'+qi);const btn=document.getElementById('fb'+qi);const fb=document.getElementById('f2-'+qi);
+  const val=inp.value.trim();if(!val)return;
+  ST[2].ans[qi]=true;inp.disabled=true;btn.disabled=true;
+  const item=D2[qi];const all=[item.a].concat(item.alt||[]);
+  const ok=all.some(function(a){return a===val;});
+  if(ok){ST[2].cor++;inp.classList.add('correct');fb.className='fb ok show';fb.innerHTML='<span>✅</span><span><strong>Chính xác!</strong> '+item.e+'</span>';}
+  else{inp.classList.add('wrong');fb.className='fb err show';fb.innerHTML='<span>❌</span><span><strong>Chưa đúng.</strong> Đáp án: <strong>'+item.a+'</strong>. '+item.e+'</span>';}
+  updScore(2);
+}
+
+function buildMatch(){
+  ST[3]={cor:0,selL:null,selR:null};
+  var c=document.getElementById('c3');
+  var RS=5,TOTAL=D3_L.length;
+  var html='<p class="match-intro">Nhap tu tieng Trung ben trai, roi nhap nghia tieng Viet ben phai de ghep doi. (5 cap/vong, 20 vong)</p>';
+  for(var r=0;r<TOTAL/RS;r++){
+    var s=r*RS;
+    var rSlice=D3_R.slice(s,s+RS).slice().sort(function(){return Math.random()-.5;});
+    html+='<div style="margin-bottom:18px;"><div class="round-label">Vong '+(r+1)+'/20</div>';
+    html+='<div class="match-grid"><div class="match-col">';
+    for(var i=0;i<RS;i++){
+      var w=D3_L[s+i];
+      html+='<div class="m-item" id="mL-'+s+'-'+i+'" data-side="L" data-base="'+s+'" data-idx="'+i+'" data-val="'+encodeURIComponent(w)+'" onclick="selME(this)">'+w+'</div>';
+    }
+    html+='</div><div class="match-col">';
+    for(var j=0;j<rSlice.length;j++){
+      var v=rSlice[j];
+      html+='<div class="m-item" id="mR-'+s+'-'+j+'" data-side="R" data-base="'+s+'" data-idx="'+j+'" data-val="'+encodeURIComponent(v)+'" onclick="selME(this)">'+v+'</div>';
+    }
+    html+='</div></div></div>';
+  }
+  html+='<div class="fb" id="f3-fb" style="margin-top:8px;"></div>';
+  c.innerHTML=html;updScore(3);
+}
+
+function selME(el){
+  selM(el.dataset.side,parseInt(el.dataset.base),parseInt(el.dataset.idx),decodeURIComponent(el.dataset.val));
+}
+
+
+function selM(side,base,idx,val){
+  const el=document.getElementById('m'+side+'-'+base+'-'+idx);
+  if(el.classList.contains('ok'))return;
+  if(side==='L'){
+    if(ST[3].selL){const p=document.getElementById('mL-'+ST[3].selL.base+'-'+ST[3].selL.idx);if(p&&!p.classList.contains('ok'))p.classList.remove('sel');}
+    ST[3].selL={base,idx,val};el.classList.add('sel');
+  }else{
+    if(ST[3].selR){const p=document.getElementById('mR-'+ST[3].selR.base+'-'+ST[3].selR.idx);if(p&&!p.classList.contains('ok'))p.classList.remove('sel');}
+    ST[3].selR={base,idx,val};el.classList.add('sel');
+  }
+  if(ST[3].selL&&ST[3].selR){
+    const lv=ST[3].selL.val,rv=ST[3].selR.val;
+    const lEl=document.getElementById('mL-'+ST[3].selL.base+'-'+ST[3].selL.idx);
+    const rEl=document.getElementById('mR-'+ST[3].selR.base+'-'+ST[3].selR.idx);
+    const fb=document.getElementById('f3-fb');
+    if(D3_MAP[lv]===rv){
+      lEl.classList.remove('sel');lEl.classList.add('ok');rEl.classList.remove('sel');rEl.classList.add('ok');
+      ST[3].cor++;fb.className='fb ok show';fb.innerHTML='<span>✅</span><span>'+lv+' = '+rv+'</span>';
+    }else{
+      lEl.classList.add('err');rEl.classList.add('err');
+      fb.className='fb err show';fb.innerHTML='<span>❌</span><span>'+lv+' ≠ '+rv+'. Thử lại!</span>';
+      setTimeout(function(){lEl.classList.remove('err','sel');rEl.classList.remove('err','sel');fb.className='fb';},900);
+    }
+    ST[3].selL=null;ST[3].selR=null;updScore(3);
+  }
+}
+
+function updScore(n){
+  const total=n===3?100:(n===1?D1.length:(n===2?D2.length:D4.length));
+  const cor=n===3?ST[3].cor:ST[n].cor;
+  const done=n===3?ST[3].cor:ST[n].ans.filter(Boolean).length;
+  document.getElementById('s'+n).textContent=cor+'/'+total;
+  document.getElementById('p'+n).style.width=(n===3?(cor/total*100):(done/total*100))+'%';
+}
+
+function resetQ(n){
+  built[n]=false;
+  if(n===3)ST[3]={cor:0,selL:null,selR:null};
+  else ST[n]={ans:[],cor:0};
+  initQ(n);
+}
+
+
+function goTabQ(id,n){goTab(id);initQ(n);}
+function goTab(id){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  var panel = document.getElementById(id);
+  if(panel) panel.classList.add('active');
+  var btn = document.querySelector('[data-tab="'+id+'"]');
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleDark(){
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme',dark?'light':'dark');
+  document.getElementById('dbtn').textContent=dark?'🌙':'☀️';
+  localStorage.setItem('theme',dark?'light':'dark');
+}
+(function(){
+  if(localStorage.getItem('theme')==='dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    document.addEventListener('DOMContentLoaded',function(){const b=document.getElementById('dbtn');if(b)b.textContent='☀️';});
+  }
+})();
+
+window.addEventListener('scroll',function(){
+  const b=document.getElementById('back-top');
+  if(b){if(window.scrollY>300)b.classList.add('vis');else b.classList.remove('vis');}
+  const rp=document.getElementById('rprog');
+  if(rp){const t=document.body.scrollHeight-window.innerHeight;rp.style.width=(t>0?window.scrollY/t*100:0)+'%';}
+},{passive:true});
+</script>
+</body>
+</html>
